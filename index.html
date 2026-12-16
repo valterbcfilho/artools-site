@@ -1352,6 +1352,11 @@
         .news__input::placeholder { color: var(--fg-muted); }
         .news__input:focus-visible { box-shadow: none; outline: none; }
         .news__btn { height: 44px; padding: 0 1.25rem; font-size: .8125rem; flex: none; }
+        .news__set { border: 0; margin: 0; padding: 0; min-width: 0; }
+        .news.is-soon .news__row { border-style: dashed; }
+        .news.is-soon .news__input, .news.is-soon .news__btn { cursor: not-allowed; }
+        .news.is-soon .news__btn { opacity: .45; }
+        .news.is-soon .news__btn .btn__fill, .news.is-soon .news__btn::after { display: none; }
         .news__msg { min-height: 1.4em; margin: 10px 0 0 20px; font: 500 9.5px/1.4 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--fg-muted); }
         .news.is-error .news__msg { color: #B91C1C; }
         [data-theme="dark"] .news.is-error .news__msg { color: #FCA5A5; }
@@ -1940,24 +1945,27 @@
 
             <div class="footer__top">
                 <div data-footer-in>
-                    <p class="eyebrow footer__kicker mono"><span class="eyebrow__dot" aria-hidden="true"></span>Newsletter · Artools</p>
+                    <p class="eyebrow footer__kicker mono"><span class="eyebrow__dot" aria-hidden="true"></span>Newsletter · Em breve</p>
                     <h2 class="footer__title">Fique no <span>traço.</span></h2>
                     <p class="footer__text">
-                        Lançamentos, edições especiais e técnicas de desenho direto na sua caixa de entrada,
-                        antes de todo mundo. Sem spam — só tinta.
+                        Estamos preparando a newsletter da Artools: lançamentos, edições especiais e técnicas
+                        de desenho. Ela ainda não está no ar — por enquanto, não coletamos e-mails.
                     </p>
-                    <!-- NEWSLETTER: ainda não envia para nenhum serviço; ligar o action/fetch
-                         ao provedor de e-mail (Mailchimp, RD Station, etc.) antes de publicar -->
-                    <form class="news" data-news novalidate>
-                        <div class="news__row">
-                            <label class="sr-only" for="news-email">Seu e-mail</label>
-                            <input class="news__input" id="news-email" name="email" type="email" inputmode="email"
-                                autocomplete="email" placeholder="seu@email.com" required aria-describedby="news-msg" />
-                            <button class="btn btn--primary news__btn" type="submit">
-                                <span class="btn__fill" aria-hidden="true"></span>Inscrever
-                            </button>
-                        </div>
-                        <p class="news__msg" id="news-msg" aria-live="polite" data-news-msg>Um e-mail por mês, no máximo.</p>
+                    <!-- NEWSLETTER desativada até existir um provedor de e-mail (Mailchimp, RD Station…).
+                         Para ativar: remova disabled do <fieldset> e a classe is-soon do <form>, devolva os textos
+                         e ligue o envio no script "RODAPÉ — newsletter". -->
+                    <form class="news is-soon" data-news novalidate>
+                        <fieldset class="news__set" disabled>
+                            <div class="news__row">
+                                <label class="sr-only" for="news-email">Seu e-mail</label>
+                                <input class="news__input" id="news-email" name="email" type="email" inputmode="email"
+                                    autocomplete="email" placeholder="Disponível em breve" required aria-describedby="news-msg" />
+                                <button class="btn btn--primary news__btn" type="submit">
+                                    <span class="btn__fill" aria-hidden="true"></span>Em breve
+                                </button>
+                            </div>
+                        </fieldset>
+                        <p class="news__msg" id="news-msg" aria-live="polite" data-news-msg>Inscrições abrem em breve.</p>
                     </form>
                 </div>
 
@@ -3417,8 +3425,9 @@
     </script>
 
     <!-- ============ RODAPÉ — newsletter (validação local) ============
-         Ainda NÃO envia para nenhum serviço: ligar ao provedor de e-mail antes
-         de publicar, senão a mensagem de sucesso promete algo que não acontece. -->
+         O formulário está desativado (fieldset disabled) até existir um provedor.
+         Ao ativar, envie o e-mail no TODO abaixo ANTES de mostrar a mensagem de
+         sucesso, senão ela promete algo que não acontece. -->
     <script>
         (() => {
             'use strict';
@@ -3441,7 +3450,7 @@
                         return;
                     }
                     input.removeAttribute('aria-invalid');
-                    // TODO: enviar `v` ao provedor de e-mail aqui
+                    // TODO: enviar `v` ao provedor de e-mail aqui (só mostrar sucesso se der certo)
                     form.classList.add('is-done');
                     msg.textContent = 'Pronto! Você está na lista.';
                     btn.lastChild.textContent = 'Inscrito';
